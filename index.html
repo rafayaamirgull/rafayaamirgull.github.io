@@ -4,759 +4,443 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Rafay Aamir Gull" />
-    <meta name="description" content="Rafay Aamir Gull is a robotics and computer vision software engineer in Bonn, Germany, working on robot perception, CUDA-accelerated vision, and 3D reconstruction." />
-    <title>
-      Rafay Aamir Gull | Robotics &amp; Computer Vision Software Engineer
-    </title>
+    <meta name="description" content="Rafay Aamir Gull is a robotics and computer vision software engineer in Bonn, Germany, building robot perception systems, CUDA-accelerated vision pipelines, and 3D reconstruction software." />
+    <meta name="theme-color" content="#0b0d10" />
+    <title>Rafay Aamir Gull | Robotics &amp; Computer Vision Engineer</title>
+    <link rel="icon" href="assets/images/website_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/PLYLoader.js"></script>
     <script defer src="js/main.js"></script>
   </head>
   <body>
-    <!-- Loading Screen -->
-    <div id="loading-screen">
-      <div class="loader">
-        <div class="spinner"></div>
-        <p>Loading...</p>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <canvas id="network-canvas" class="network-canvas" aria-hidden="true"></canvas>
+    <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation" tabindex="-1"></button>
+
+    <div class="site-shell">
+      <aside id="sidebar" class="sidebar" aria-label="Profile and site navigation">
+        <a class="identity" href="#about" aria-label="Rafay Aamir Gull, back to introduction">
+          <span class="identity-photo"><img src="assets/images/profile_pictue.jpg" alt="" width="112" height="112" /></span>
+          <strong class="identity-name">Rafay Aamir Gull</strong>
+          <span class="identity-role">Robotics &amp; Computer Vision Engineer</span>
+        </a>
+        <p class="identity-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bonn, Germany</p>
+        <div class="sidebar-divider" aria-hidden="true"></div>
+        <p class="sidebar-label">Explore</p>
+
+        <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+          <a href="#about" class="active" aria-current="location"><i class="fa-regular fa-user" aria-hidden="true"></i><strong>About</strong></a>
+          <a href="#projects"><i class="fa-solid fa-cubes-stacked" aria-hidden="true"></i><strong>Projects</strong></a>
+          <a href="#experience"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><strong>Experience</strong></a>
+          <a href="#skills"><i class="fa-solid fa-code" aria-hidden="true"></i><strong>Skills</strong></a>
+          <a href="#education"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><strong>Education</strong></a>
+          <a href="#highlights"><i class="fa-regular fa-star" aria-hidden="true"></i><strong>Highlights</strong></a>
+          <a href="#contact"><i class="fa-regular fa-envelope" aria-hidden="true"></i><strong>Contact</strong></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <p><span class="availability-dot" aria-hidden="true"></span> Research, code, and robots in the real world.</p>
+          <div class="sidebar-socials" aria-label="Social profiles">
+            <a href="https://github.com/rafayaamirgull" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/rafay-aamir-2825281b9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://twitter.com/rafayaamir10" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fa-brands fa-twitter" aria-hidden="true"></i></a>
+            <a href="mailto:rafay.aamir.gull@gmail.com" aria-label="Email Rafay"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="site-main">
+        <header class="topbar">
+          <div class="topbar-start">
+            <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+              <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+            </button>
+            <a class="mobile-brand" href="#about">Rafay Aamir Gull</a>
+            <span class="breadcrumb"><span>Portfolio</span><span aria-hidden="true">/</span><span>About</span></span>
+          </div>
+          <div class="topbar-end topbar-actions">
+            <span class="topbar-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bonn, Germany</span>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+              <span class="theme-icon" aria-hidden="true"></span>
+              <span class="theme-label">Light mode</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <main id="main-content" class="main-column">
+            <section id="about" class="hero-section page-section" aria-labelledby="about-title">
+              <div class="hero-heading">
+                <p class="eyebrow"><span class="eyebrow-line"></span> About me</p>
+                <h1 id="about-title">I build <em>vision systems</em> for robots that move through the real world.</h1>
+                <p class="hero-lead">I’m Rafay Aamir Gull, a robotics and computer vision software engineer and M.Sc. Mobile Robotics student at the University of Bonn.</p>
+                <div class="hero-actions">
+                  <a class="button button-primary" href="#projects">Explore my work</a>
+                  <a class="button button-secondary" href="https://drive.google.com/file/d/1k6xEnRAut_hqWkrCiGr2bhuJJXyi10YR/view?usp=sharing" target="_blank" rel="noopener noreferrer">Full CV <i class="fa-solid fa-download" aria-hidden="true"></i></a>
+                </div>
+              </div>
+              <figure class="hero-portrait">
+                <img src="assets/images/profile_pictue.jpg" alt="Portrait of Rafay Aamir Gull" width="520" height="520" fetchpriority="high" />
+                <figcaption class="portrait-caption">Robotics · Computer Vision · Embodied AI</figcaption>
+              </figure>
+            </section>
+
+            <section class="intro-section page-section" aria-label="About my work">
+              <div class="intro-copy">
+                <p>I work as a student research assistant at <strong>DeepMI, DZNE, and the Humanoid Robots Lab</strong>, developing neuroimaging software and robot vision systems.</p>
+                <p>My industry and research experience spans Python, C++, ROS 2, PyTorch, CUDA-accelerated vision on NVIDIA Jetson, 3D reconstruction, active perception, and containerized software deployed across 9+ sites. I also work with camera calibration, photogrammetry, point clouds, COLMAP, NeRFs, Gaussian Splatting, and CLIP.</p>
+                <p>I enjoy translating research into reliable systems for embodied AI and am open to collaborations in robot perception, learning, and autonomous systems.</p>
+              </div>
+              <div class="intro-facts" aria-label="Selected outcomes">
+                <div><strong>9+</strong><span>deployment sites supported</span></div>
+                <div><strong>6×</strong><span>GPU vision workload acceleration</span></div>
+                <div><strong>92%</strong><span>automated test coverage</span></div>
+              </div>
+            </section>
+
+            <section id="projects" class="page-section" aria-labelledby="projects-title">
+              <div class="section-heading">
+                <div>
+                  <p class="section-kicker eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Selected work</p>
+                  <h2 id="projects-title">Projects</h2>
+                </div>
+                <p class="section-intro">From geospatial foundation models to active camera control, these are the problems I like to work on.</p>
+              </div>
+
+              <div class="featured-projects">
+                <article class="featured-project">
+                  <figure class="featured-media">
+                    <img src="assets/images/geofm-burn-scar-comparison.jpg" alt="Comparison of wildfire burn-scar segmentation results from geospatial foundation models" loading="lazy" width="1440" height="810" />
+                    <figcaption class="media-label">Wildfire burn-scar segmentation</figcaption>
+                  </figure>
+                  <div class="featured-body">
+                    <p class="project-type project-topline"><span>Geospatial AI · Research</span><span>PyTorch · LoRA</span></p>
+                    <h3>Efficient Fine-Tuning of Geospatial Foundation Models</h3>
+                    <p>Adapted Prithvi-EO-2.0-300M and DINOv2-Large in PyTorch using Low-Rank Adaptation (LoRA), then extended the team’s parameter-efficient fine-tuning experiments to Quantized LoRA (QLoRA).</p>
+                    <ul class="project-results">
+                      <li>Evaluated wildfire burn-scar semantic segmentation on multispectral satellite imagery using IoU and Dice/F1. Rank-16 LoRA matched full fine-tuning at <strong>0.88 Dice</strong> with <strong>32% less peak GPU memory</strong>.</li>
+                      <li>Analyzed label availability for EuroSAT land-cover classification. Prithvi with rank-16 LoRA reached <strong>96.6% validation accuracy</strong> with 10% of training labels; rank-8 LoRA reached <strong>99.2%</strong> with all labels.</li>
+                    </ul>
+                    <div class="project-tags" aria-label="Technologies"><span>PyTorch</span><span>Prithvi-EO</span><span>DINOv2</span><span>LoRA</span></div>
+                    <a class="text-link" href="https://github.com/rafayaamirgull/Efficient-Adaptation-of-Foundation-Models-for-Environmental-Monitoring-Tasks/tree/master" target="_blank" rel="noopener noreferrer">View GeoFM on GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                  </div>
+                </article>
+
+                <article class="featured-project findvp-project">
+                  <figure class="featured-media findvp-media">
+                    <div class="findvp-collage">
+                      <div class="findvp-tile findvp-tile-lab">
+                        <img src="assets/images/findvp/steve_robot.jpg" alt="Steve mobile robot with its UR5e arm in the lab" width="900" height="1600" loading="lazy" />
+                        <span class="findvp-tile-label" aria-hidden="true">Steve</span>
+                      </div>
+                      <div class="findvp-tile findvp-tile-sim">
+                        <picture>
+                          <source media="(prefers-reduced-motion: reduce)" srcset="assets/images/findvp/sim_drill_first_view.png" />
+                          <img src="assets/images/findvp/drill-trajectory-visualization.gif" alt="Power Drill simulation of a robot camera searching for a matching viewpoint" width="800" height="600" loading="lazy" />
+                        </picture>
+                        <span class="findvp-tile-label" aria-hidden="true">Simulation</span>
+                      </div>
+                      <a class="findvp-tile findvp-tile-target" href="assets/images/findvp/real_target_overlay.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size target camera image with projected carton outline">
+                        <img src="assets/images/findvp/real_target_overlay.png" alt="Target camera image with a green outline around the carton" width="640" height="480" loading="lazy" />
+                        <span class="findvp-tile-label" aria-hidden="true">Target view</span>
+                      </a>
+                      <a class="findvp-tile findvp-tile-best" href="assets/images/findvp/real_best_overlay.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size best captured view with carton outline">
+                        <img src="assets/images/findvp/real_best_overlay.png" alt="Best camera view captured by Steve with a green outline around the carton" width="640" height="480" loading="lazy" />
+                        <span class="findvp-tile-label" aria-hidden="true">Best captured view</span>
+                      </a>
+                    </div>
+                    <figcaption>Steve in the lab and a separate Power Drill simulation; the lower images compare the real robot’s target and best captured view.</figcaption>
+                  </figure>
+                  <div class="featured-body">
+                    <p class="project-type project-topline"><span>Robotics · Active Perception</span><span>ROS 2 · UR5e</span></p>
+                    <h3>FindVP — Find the Viewpoint</h3>
+                    <p>Built an eye-in-hand viewpoint search that moves a camera to match a target RGB image.</p>
+                    <ul class="project-results">
+                      <li>In PyBullet and on the Steve UR5e, captured candidate images, scored DINOv3 and SIFT matches, and refined the best viewing region.</li>
+                      <li>Used ROS 2 and CuRobo planning with operator approval for each real-robot move. One documented run captured <strong>13 images</strong>, reached <strong>0.968 similarity</strong>, and returned the arm to the best view.</li>
+                    </ul>
+                    <div class="project-tags" aria-label="Technologies"><span>ROS 2</span><span>PyBullet</span><span>UR5e</span><span>CuRobo</span></div>
+                    <a class="text-link" href="https://github.com/rafayaamirgull/findvp_simNreal" target="_blank" rel="noopener noreferrer">View FindVP on GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="archive-heading">
+                <h3>More projects</h3>
+                <span>Other work across perception, learning, and deployment.</span>
+              </div>
+              <div class="project-archive">
+                <details class="archive-item">
+                  <summary><span class="archive-category">Robot teleoperation</span><strong class="archive-title">Mimic Me Robot</strong><span class="archive-tech">MediaPipe · Webots · UR5</span><span class="archive-plus" aria-hidden="true"></span></summary>
+                  <div class="archive-detail">
+                    <p>Built a vision-based imitation pipeline from RGB human pose estimation through kinematic mapping to closed-loop UR5 control in Webots simulation. Used OpenCV and MediaPipe for human pose estimation and robot teleoperation.</p>
+                    <a class="text-link" href="https://github.com/rafayaamirgull/MimicMyArmMotionUniversalRobot" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                  </div>
+                </details>
+                <details class="archive-item">
+                  <summary><span class="archive-category">Neural computation</span><strong class="archive-title">VP Subject Classification</strong><span class="archive-tech">SOM · SNN · Python</span><span class="archive-plus" aria-hidden="true"></span></summary>
+                  <div class="archive-detail">
+                    <p>Developed a Kohonen Self-Organizing Map to classify and identify human subjects from marker data. Built a biologically plausible spiking neural network using Spike-Timing-Dependent Plasticity to learn spatiotemporal patterns with Python and NumPy.</p>
+                  </div>
+                </details>
+                <details class="archive-item">
+                  <summary><span class="archive-category">ML deployment</span><strong class="archive-title">Containerized Computer Vision Model Deployment</strong><span class="archive-tech">PyTorch · ONNX · FastAPI</span><span class="archive-plus" aria-hidden="true"></span></summary>
+                  <div class="archive-detail">
+                    <p>Converted a pre-trained PyTorch image classifier to ONNX with embedded preprocessing and built Python wrappers for ONNX Runtime. Deployed a Dockerized FastAPI service on Cerebrium with serverless auto-scaling and achieved a <strong>1.2-second end-to-end response time</strong>, including inference and API latency.</p>
+                    <a class="text-link" href="https://github.com/rafayaamirgull/cerebrium_ml_model_deployment" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                  </div>
+                </details>
+                <details class="archive-item">
+                  <summary><span class="archive-category">Human sensing</span><strong class="archive-title">Single-Image Human Body Measurement (HBP)</strong><span class="archive-tech">SMPL · TensorFlow · Qt</span><span class="archive-plus" aria-hidden="true"></span></summary>
+                  <div class="archive-detail">
+                    <p>Built a perception system to estimate wrist and body measurements from one RGB image and a height input. Used SMPL-based shape inference, human pose estimation, OpenCV, TensorFlow, Pillow, NumPy, and Qt to infer body dimensions in centimeters at about <strong>1 FPS</strong>.</p>
+                  </div>
+                </details>
+                <details class="archive-item">
+                  <summary><span class="archive-category">3D vision</span><strong class="archive-title">Incremental 3D Scene Reconstruction</strong><span class="archive-tech">OpenCV · Open3D · COLMAP</span><span class="archive-plus" aria-hidden="true"></span></summary>
+                  <div class="archive-detail">
+                    <p>Built an incremental Python structure-from-motion pipeline from unstructured images to reconstruct 3D scenes. Calibrated mobile phone and Intel RealSense cameras, extracted SIFT features, and matched correspondences with OpenCV BFMatcher. Improved bundle-adjustment convergence <strong>4x</strong> with SciPy least-squares and PyTorch Adam; colorized point clouds and exported cameras, images, and 3D points to COLMAP for validation.</p>
+                    <a class="text-link" href="https://github.com/rafayaamirgull/IncSFM" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                  </div>
+                </details>
+                <details class="archive-item">
+                  <summary><span class="archive-category">Object detection</span><strong class="archive-title">3D Object Detection RetinaNet for Autonomous Robotics</strong><span class="archive-tech">RetinaNet · ResNet50 · 25 FPS</span><span class="archive-plus" aria-hidden="true"></span></summary>
+                  <div class="archive-detail">
+                    <p>Optimized an open-source 3D RetinaNet model with a ResNet50 backbone and Feature Pyramid Network for real-time scene understanding. Reached <strong>87% pedestrian detection accuracy</strong> and <strong>25 FPS</strong> on autonomous robot video feeds. Built annotation preprocessing to streamline 3D bounding-box training inputs.</p>
+                    <a class="text-link" href="https://github.com/SomaiaElbaradey/3D-ObjectDetector" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                  </div>
+                </details>
+              </div>
+            </section>
+
+            <section id="experience" class="page-section" aria-labelledby="experience-title">
+              <div class="section-heading">
+                <div><p class="section-kicker eyebrow">Where I have worked</p><h2 id="experience-title">Experience</h2></div>
+                <p class="section-intro">Research prototypes, production systems, and deployed robot vision.</p>
+              </div>
+              <div class="experience-list">
+                <article class="experience-item">
+                  <div class="experience-meta experience-date"><time datetime="2026-06">Jun 2026</time> – <span>Present</span></div>
+                  <div class="experience-copy experience-content">
+                    <h3>Student Research Assistant</h3>
+                    <p class="experience-place organization">DeepMI, German Center for Neurodegenerative Diseases (DZNE) · Bonn, Germany</p>
+                    <ul>
+                      <li>Develop and verify Python software for CUDA-accelerated MRI segmentation and dense 3D brain reconstruction; test and maintain FastSurfer and Neuroreg.</li>
+                      <li>Modify the fsqc quality-control pipeline and integrate Neuroreg APIs into YODA to support neuroimaging workflows.</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="experience-item">
+                  <div class="experience-meta experience-date"><time datetime="2025-11">Nov 2025</time> – <span>Present</span></div>
+                  <div class="experience-copy experience-content">
+                    <h3>Student Research Assistant (HiWi)</h3>
+                    <p class="experience-place organization">Humanoid Robots Lab, University of Bonn · Bonn, Germany</p>
+                    <ul>
+                      <li>Engineer a live teleoperation vision pipeline using WebRTC/Jitsi and Socket.IO; project map-defined privacy regions into calibrated camera images using robot poses and apply adaptive blur masking.</li>
+                      <li>Develop Android/Java safety logic using point-in-polygon tests and distance fields to classify restricted zones, constrain robot motion, and trigger escape maneuvers.</li>
+                      <li>Stream robot poses, safety states, and alerts to a web interface; develop privacy-preserving vision processing for robot vision-language model reasoning.</li>
+                      <li>Work on active perception and intelligent robot manipulation.</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="experience-item">
+                  <div class="experience-meta experience-date"><time datetime="2025-03">Mar 2025</time> – <time datetime="2025-06">Jun 2025</time></div>
+                  <div class="experience-copy experience-content">
+                    <h3>Computer Vision Engineer Intern</h3>
+                    <p class="experience-place organization">Horizon Telecom · Montceau-les-Mines, France</p>
+                    <ul>
+                      <li>Built a 3D scene-understanding pipeline for electronics warehousing, estimated object poses, and published grasp-ready outputs to Doosan M-series robot interfaces for pick-and-place execution.</li>
+                      <li>Deployed the system from simulation to a physical robot.</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="experience-item">
+                  <div class="experience-meta experience-date"><time datetime="2023-03">Mar 2023</time> – <time datetime="2024-12">Dec 2024</time></div>
+                  <div class="experience-copy experience-content">
+                    <h3>Software Engineer</h3>
+                    <p class="experience-place organization">HAZEN.AI (Remote) · Mecca, Saudi Arabia</p>
+                    <ul>
+                      <li>Optimized real-time video analytics by developing CUDA C++ kernels for NVIDIA Jetson devices.</li>
+                      <li>Designed a Protocol Buffers publish/subscribe layer using MQTT and Redis to exchange images, archived data, and metadata across distributed microservices.</li>
+                      <li>Contributed to end-to-end Python application development, including launching from scratch, within an agile team of 7 for AI road safety applications.</li>
+                      <li>Developed cross-platform Docker services for ARM64 and x86 architectures and deployed them through CI/CD pipelines.</li>
+                      <li>Supported deployments across 9+ sites and expanded automated testing to 92% test coverage.</li>
+                      <li>Accelerated GPU undistortion and segmentation workloads by 6x for downstream structure from motion, 3D reconstruction, and motion estimation.</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="experience-item">
+                  <div class="experience-meta experience-date"><time datetime="2022-07">Jul 2022</time> – <time datetime="2023-01">Jan 2023</time></div>
+                  <div class="experience-copy experience-content">
+                    <h3>Deep Learning Research Intern</h3>
+                    <p class="experience-place organization">BioRobotics Institute, Scuola Superiore Sant’Anna (Remote) · Pisa, Italy</p>
+                    <ul>
+                      <li>Deployed an LSTM model to an STM32 IoT Node for real-time edge inference, adapting it to microcontroller memory and latency constraints.</li>
+                      <li>Engineered ML preprocessing pipelines for time-series data, improving data quality by 23%.</li>
+                      <li>Achieved 97.4% prediction accuracy by developing and refining a Python LSTM model.</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section id="skills" class="page-section" aria-labelledby="skills-title">
+              <div class="section-heading">
+                <div><p class="section-kicker eyebrow">Technical toolkit</p><h2 id="skills-title">Skills</h2></div>
+                <p class="section-intro">The tools and methods I use to take perception ideas into working systems.</p>
+              </div>
+              <div class="skills-grid">
+                <div class="skill-group">
+                  <h3>Computer Vision</h3>
+                  <ul><li>OpenCV &amp; Open3D</li><li>Object Detection &amp; Tracking</li><li>Segmentation &amp; 6D Pose Estimation</li><li>Visual Perception</li><li>Monocular Depth Estimation</li><li>Point Clouds &amp; COLMAP</li><li>Camera Calibration</li><li>Feature Matching &amp; Structure from Motion</li><li>Photogrammetry &amp; 3D Reconstruction</li><li>NeRFs &amp; Gaussian Splatting</li><li>CLIP</li></ul>
+                </div>
+                <div class="skill-group">
+                  <h3>Machine Learning &amp; Deep Learning</h3>
+                  <ul><li>PyTorch</li><li>LSTM</li><li>UNet</li><li>ResNet</li><li>RetinaNet</li><li>CNN</li><li>TensorFlow &amp; ONNX Runtime</li><li>DINOv3, FoundationPose &amp; DepthAnything</li><li>MediaPipe</li></ul>
+                </div>
+                <div class="skill-group">
+                  <h3>Robotics</h3>
+                  <ul><li>ROS2</li><li>Active Perception &amp; Motion Planning</li><li>CuRobo &amp; Inverse Kinematics</li><li>UR5e &amp; Intel RealSense</li><li>PyBullet</li><li>CoppeliaSim</li><li>Webots</li><li>Isaac Sim &amp; Isaac Lab</li><li>Teleoperation</li></ul>
+                </div>
+                <div class="skill-group">
+                  <h3>Programming Languages &amp; Scripting</h3>
+                  <ul><li>Python</li><li>C++ (C++11/14/20)</li><li>Rust</li><li>CUDA</li><li>Java</li><li>Matlab</li><li>Bash Scripting</li></ul>
+                </div>
+                <div class="skill-group">
+                  <h3>Software Development</h3>
+                  <ul><li>Microservices</li><li>FastAPI</li><li>REST APIs</li><li>Protocol Buffers</li><li>MQTT</li></ul>
+                </div>
+                <div class="skill-group">
+                  <h3>Tools &amp; Frameworks</h3>
+                  <ul><li>Git</li><li>Docker</li><li>CI/CD</li><li>Unit Testing</li><li>Linux / Ubuntu</li><li>NVIDIA Jetson &amp; GPU Acceleration</li><li>STM32 Edge Deployment</li></ul>
+                </div>
+                <div class="skill-group">
+                  <h3>Data Analytics &amp; Utilities</h3>
+                  <ul><li>Seaborn</li><li>Pandas</li><li>Numpy</li><li>Eigen</li><li>Ceres</li><li>JSON</li></ul>
+                </div>
+                <div class="skill-group">
+                  <h3>Databases</h3>
+                  <ul><li>Redis</li><li>SQLite</li></ul>
+                </div>
+              </div>
+            </section>
+
+            <section id="education" class="page-section" aria-labelledby="education-title">
+              <div class="section-heading">
+                <div><p class="section-kicker eyebrow">Academic path</p><h2 id="education-title">Education</h2></div>
+                <p class="section-intro">An engineering foundation, with current work centered on mobile robotics.</p>
+              </div>
+              <div class="education-list">
+                <article class="education-item">
+                  <div class="education-date"><time datetime="2025-10">Oct 2025</time> – Present</div>
+                  <div><h3>Master of Science in Mobile Robotics</h3><p class="education-place organization">University of Bonn · Bonn, Germany</p><p>Focused on autonomous systems, computer vision, sensing, and machine learning for intelligent robotic systems.</p></div>
+                </article>
+                <article class="education-item">
+                  <div class="education-date"><time datetime="2024-09">Sep 2024</time> – <time datetime="2025-06">Jun 2025</time></div>
+                  <div><h3>Master’s Studies in Computer Vision (VIBOT)</h3><p class="education-place organization">Université de Bourgogne Europe · Le Creusot, France</p><p>Focused on robot perception and 3D computer vision.</p></div>
+                </article>
+                <article class="education-item">
+                  <div class="education-date"><time datetime="2019-09">Sep 2019</time> – <time datetime="2023-05">May 2023</time></div>
+                  <div><h3>Bachelor of Science in Electrical Engineering</h3><p class="education-place organization">Information Technology University · Lahore, Pakistan</p><p>Focused on Computer Engineering.</p></div>
+                </article>
+              </div>
+            </section>
+
+            <section id="highlights" class="page-section" aria-labelledby="highlights-title">
+              <div class="section-heading">
+                <div><p class="section-kicker eyebrow">Beyond the build</p><h2 id="highlights-title">Highlights</h2></div>
+                <p class="section-intro">Research, continued learning, and the areas I want to explore further.</p>
+              </div>
+              <article class="publication-card">
+                <span class="card-label">Publication · IEEE EDUCON 2023</span>
+                <h3>Robotics Primer for Independent Learners: Background, Curriculum, Resources, and Tips</h3>
+                <p>R. A. Gull, M. D. Bin Mohamed Izham, and J. Qadir. DOI: 10.1109/EDUCON54358.2023.10125209.</p>
+                <a class="text-link" href="https://doi.org/10.1109/EDUCON54358.2023.10125209" target="_blank" rel="noopener noreferrer">Read the paper <i class="fa-solid fa-file-pdf" aria-hidden="true"></i></a>
+              </article>
+              <div class="more-grid">
+                <div class="more-panel">
+                  <h3>Research focus</h3>
+                  <ul><li>Active Perception</li><li>Intelligent Robot Manipulation</li><li>Embodied AI &amp; Robot Learning</li></ul>
+                </div>
+                <div class="more-panel">
+                  <h3>Languages</h3>
+                  <ul><li>English <span>C1</span></li><li>French <span>A2</span></li><li>German <span>A2</span></li></ul>
+                </div>
+                <div class="more-panel certifications">
+                  <h3>Certifications</h3>
+                  <ul>
+                    <li>Fundamentals of Reinforcement Learning (Coursera, University of Alberta)</li>
+                    <li>Introduction to Intel OpenVino (Coursera, Intel)</li>
+                    <li>Robot Perception (Coursera, University of Pennsylvania)</li>
+                    <li>Neural Networks and Deep Learning (Coursera, Andrew Ng)</li>
+                    <li>Transformer and BERT Model (Coursera, Google)</li>
+                    <li>Computer Vision Basics (Coursera, University of Buffalo)</li>
+                    <li>Master SolidWorks</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section id="contact" class="page-section contact-section" aria-labelledby="contact-title">
+              <div class="contact-hero">
+                <p class="section-kicker eyebrow">Get in touch</p>
+                <h2 id="contact-title">Let’s build something that can see, learn, and move.</h2>
+                <p>I’m open to research collaborations and engineering roles in robot perception, learning, and embodied AI.</p>
+                <div class="contact-actions"><a class="button button-primary" href="https://calendly.com/rafay-aamir-gull/30min" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Book a 30-minute meeting</a></div>
+              </div>
+              <div class="contact-grid">
+                <div class="contact-details">
+                  <h3>Details</h3>
+                  <a href="mailto:rafay.aamir.gull@gmail.com">rafay.aamir.gull@gmail.com</a>
+                  <span>Bonn, Germany</span>
+                  <a href="https://rafayaamirgull.github.io" target="_blank" rel="noopener noreferrer">rafayaamirgull.github.io</a>
+                  <div class="social-links contact-socials">
+                    <a href="https://github.com/rafayaamirgull" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/rafay-aamir-2825281b9/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://twitter.com/rafayaamir10" target="_blank" rel="noopener noreferrer">Twitter</a>
+                  </div>
+                  <a class="text-link" href="https://drive.google.com/file/d/1kqBBb0HJrjrx3_60t7O2BfXOmyDeZcR8/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download one-page CV <i class="fa-solid fa-download" aria-hidden="true"></i></a>
+                </div>
+                <form class="contact-form" action="https://formspree.io/f/mzzypwdj" method="POST">
+                  <h3>Send a message</h3>
+                  <div class="form-field"><label for="contact-name">Name</label><input id="contact-name" type="text" name="name" autocomplete="name" required /></div>
+                  <div class="form-field"><label for="contact-email">Email</label><input id="contact-email" type="email" name="email" autocomplete="email" required /></div>
+                  <div class="form-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="5" required></textarea></div>
+                  <button class="button button-primary" type="submit">Send message</button>
+                </form>
+              </div>
+            </section>
+
+            <footer class="site-footer">
+              <p>© <span id="year">2026</span> Rafay Aamir Gull.</p>
+              <a href="#about">Back to top</a>
+            </footer>
+          </main>
+
+          <aside class="right-rail" aria-label="At a glance">
+            <div class="rail-section rail-intro">
+              <p class="rail-heading">Currently</p>
+              <p>Master’s student in Mobile Robotics at the University of Bonn.</p>
+              <p>Student research assistant at DeepMI, DZNE and the Humanoid Robots Lab.</p>
+            </div>
+            <div class="rail-section">
+              <p class="rail-heading">Focus areas</p>
+              <div class="rail-tags"><span>Robot perception</span><span>3D vision</span><span>Active perception</span><span>Embodied AI</span></div>
+            </div>
+            <div class="rail-section">
+              <p class="rail-heading">Selected results</p>
+              <ul class="rail-results"><li><strong>6×</strong><span>GPU vision workload acceleration</span></li><li><strong>9+</strong><span>deployment sites supported</span></li><li><strong>0.88</strong><span>Dice in burn-scar segmentation</span></li></ul>
+            </div>
+            <div class="rail-section">
+              <p class="rail-heading">Links</p>
+              <ul class="rail-links"><li><a href="https://github.com/rafayaamirgull" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/rafay-aamir-2825281b9/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://drive.google.com/file/d/1k6xEnRAut_hqWkrCiGr2bhuJJXyi10YR/view?usp=sharing" target="_blank" rel="noopener noreferrer">Full CV</a></li></ul>
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
-
-    <header id="header">
-      <nav>
-        <div class="container">
-          <div class="nav-container">
-            <img
-              src="assets/images/profilerafay.png"
-              alt="Rafay Aamir Gull"
-              class="nav-profile-img"
-            />
-            <a href="#hero" class="logo">Rafay Aamir Gull</a>
-            <button
-              class="menu-toggle"
-              id="menu-toggle"
-              type="button"
-              aria-label="Toggle navigation"
-              aria-expanded="false"
-            >
-              <i class="fas fa-bars"></i>
-            </button>
-            <!-- Dark/Light Mode Toggle -->
-            <button
-              id="theme-toggle"
-              class="theme-toggle"
-              type="button"
-              aria-label="Toggle color theme"
-            >
-              <i class="fas fa-moon"></i>
-            </button>
-            <ul id="nav-links">
-              <li><a href="#about">About</a></li>
-              <li><a href="#experience">Experience</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#projects">Projects</a></li>
-              <li><a href="#education">Education</a></li>
-              <li><a href="#contact">Contact</a></li>
-            </ul>
-          </div>
-        </div>
-      </nav>
-    </header>
-
-    <main>
-      <section id="hero" class="hero section">
-        <div id="hero-canvas" class="hero-canvas"></div>
-        <div class="floating-particles">
-          <div class="particle"></div>
-          <div class="particle"></div>
-          <div class="particle"></div>
-          <div class="particle"></div>
-          <div class="particle"></div>
-          <div class="particle"></div>
-          <div class="particle"></div>
-          <div class="particle"></div>
-          <div class="particle"></div>
-          <div class="particle"></div>
-        </div>
-        <div class="container">
-          <div class="hero-content">
-            <h1>Robotics &amp; Computer Vision Software Engineer</h1>
-            <p class="subtitle">
-              M.Sc. Mobile Robotics student at the University of Bonn and
-              student research assistant at DZNE and the Humanoid Robots Lab.
-              I build perception software for physical robots and
-              CUDA-accelerated vision pipelines.
-            </p>
-            <div class="sliding-text-container">
-              <span class="sliding-text">
-                Python · C++ · ROS 2 · PyTorch · 3D reconstruction · Active
-                perception · NVIDIA Jetson · Embodied AI
-              </span>
-            </div>
-            <div class="hero-buttons">
-              <a
-                href="https://drive.google.com/file/d/1k6xEnRAut_hqWkrCiGr2bhuJJXyi10YR/view?usp=sharing"
-                class="btn"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View or download full CV on Google Drive"
-              >
-                Download Full CV <i class="fas fa-download" aria-hidden="true"></i>
-              </a>
-              <a
-                href="https://drive.google.com/file/d/1kqBBb0HJrjrx3_60t7O2BfXOmyDeZcR8/view?usp=sharing"
-                class="btn btn-outline"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View or download one-page CV on Google Drive"
-              >
-                Download One-Page CV <i class="fas fa-download" aria-hidden="true"></i>
-              </a>
-              <a href="#contact" class="btn btn-outline">Contact Me</a>
-            </div>
-          </div>
-        </div>
-        <a href="#about" class="scroll-down-indicator">
-          <i class="fas fa-chevron-down"></i>
-        </a>
-      </section>
-
-      <section id="about" class="section">
-        <div class="container">
-          <h2 class="section-title">About Me</h2>
-          <div class="about-content">
-            <div class="about-image">
-              <img
-                src="assets/images/profilerafay.png"
-                alt="Rafay Aamir Gull"
-              />
-            </div>
-            <div class="about-text">
-              <p>
-                I am a robotics and computer vision software engineer and an
-                M.Sc. Mobile Robotics student at the University of Bonn. I work
-                as a student research assistant at DeepMI, DZNE, and the
-                Humanoid Robots Lab, developing neuroimaging software and robot
-                vision systems.
-              </p>
-              <p>
-                My industry and research experience spans Python, C++, ROS 2,
-                PyTorch, CUDA-accelerated vision on NVIDIA Jetson, 3D
-                reconstruction, active perception, and containerized software
-                deployed across 9+ sites. I also work with camera calibration,
-                photogrammetry, point clouds, COLMAP, NeRFs, Gaussian Splatting,
-                and CLIP.
-              </p>
-              <p>
-                I enjoy translating research into reliable systems for embodied
-                AI and I am open to collaborations in robot perception,
-                learning, and autonomous systems.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" class="section bg-light">
-        <div class="container">
-          <h2 class="section-title">Professional Experience</h2>
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-date">Jun 2026 - Present</div>
-              <div class="timeline-content">
-                <h3>Student Research Assistant</h3>
-                <h4>DeepMI, German Center for Neurodegenerative Diseases (DZNE), Bonn, Germany</h4>
-                <ul>
-                  <li>Develop and verify Python software for CUDA-accelerated MRI segmentation and dense 3D brain reconstruction; test and maintain FastSurfer and Neuroreg.</li>
-                  <li>Modify the fsqc quality-control pipeline and integrate Neuroreg APIs into YODA to support neuroimaging workflows.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-date">Nov 2025 - Present</div>
-              <div class="timeline-content">
-                <h3>Student Research Assistant (HiWi)</h3>
-                <h4>Humanoid Robots Lab, University of Bonn, Bonn, Germany</h4>
-                <ul>
-                  <li>Engineer a live teleoperation vision pipeline using WebRTC/Jitsi and Socket.IO; project map-defined privacy regions into calibrated camera images using robot poses and apply adaptive blur masking.</li>
-                  <li>Develop Android/Java safety logic using point-in-polygon tests and distance fields to classify restricted zones, constrain robot motion, and trigger escape maneuvers.</li>
-                  <li>Stream robot poses, safety states, and alerts to a web interface; develop privacy-preserving vision processing for robot vision-language model reasoning.</li>
-                  <li>Work on active perception and intelligent robot manipulation.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-date">Mar 2025 - Jun 2025</div>
-              <div class="timeline-content">
-                <h3>Computer Vision Engineer Intern</h3>
-                <h4>Horizon Telecom, Montceau-les-Mines, France</h4>
-                <ul>
-                  <li>Built a 3D scene-understanding pipeline for electronics warehousing, estimated object poses, and published grasp-ready outputs to Doosan M-series robot interfaces for pick-and-place execution.</li>
-                  <li>Deployed the system from simulation to a physical robot.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-date">Mar 2023 - Dec 2024</div>
-              <div class="timeline-content">
-                <h3>Software Engineer</h3>
-                <h4>HAZEN.AI (Remote), Mecca, Saudi Arabia</h4>
-                <ul>
-                  <li>
-                    Optimized real-time video analytics by developing CUDA C++
-                    kernels for NVIDIA Jetson devices.
-                  </li>
-                  <li>
-                    Designed a Protocol Buffers publish/subscribe layer using
-                    MQTT and Redis to exchange images, archived data, and
-                    metadata across distributed microservices.
-                  </li>
-                  <li>
-                    Contributed in end-to-end python application development,
-                    including launching from scratch, within an agile team of 7
-                    for AI for road safety applications.
-                  </li>
-                  <li>
-                    Developed cross-platform Docker services for ARM64 and x86
-                    architectures and deployed them through CI/CD pipelines.
-                  </li>
-                  <li>
-                    Supported deployments across 9+ sites and expanded
-                    automated testing to 92% test coverage.
-                  </li>
-                  <li>
-                    Accelerated GPU undistortion and segmentation workloads by
-                    6x for downstream structure from motion, 3D reconstruction,
-                    and motion estimation.
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-date">Jul 2022 - Jan 2023</div>
-              <div class="timeline-content">
-                <h3>Deep Learning Research Intern</h3>
-                <h4>
-                  BioRobotics Institute (Scuola Superiore Sant’Anna), Pisa,
-                  Italy (Remote)
-                </h4>
-                <ul>
-                  <li>
-                    Deployed LSTM model to an STM32 IoT Node for real-time edge
-                    inference, adapting it to microcontroller memory and latency
-                    constraints.
-                  </li>
-                  <li>
-                    Engineered ML preprocessing pipelines for time-series data,
-                    improving data quality by 23%.
-                  </li>
-                  <li>
-                    Achieved 97.4% prediction accuracy by developing and
-                    refining a Python LSTM model.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="highlights" class="section bg-light">
-        <div class="container">
-          <h2 class="section-title">Highlights & Achievements</h2>
-          <div class="highlights-wrapper">
-            <div class="top-row">
-              <div class="highlight-card">
-                <h3><i class="fas fa-certificate"></i> Certifications</h3>
-                <ul>
-                  <li>
-                    Fundamentals of Reinforcement Learning (Coursera, University
-                    of Alberta)
-                  </li>
-                  <li>Introduction to Intel OpenVino (Coursera, Intel)</li>
-                  <li>
-                    Robot Perception (Coursera, University of Pennsylvania)
-                  </li>
-                  <li>
-                    Neural Networks and Deep Learning (Coursera, Andrew Ng)
-                  </li>
-                  <li>Transformer and BERT Model (Coursera, Google)</li>
-                  <li>
-                    Computer Vision Basics (Coursera, University of Buffalo)
-                  </li>
-                  <li>Master SolidWorks</li>
-                </ul>
-              </div>
-              <div class="right-column">
-                <div class="highlight-card">
-                  <h3><i class="fas fa-bullseye"></i> Research Focus</h3>
-                  <ul>
-                    <li>Active Perception</li>
-                    <li>Intelligent Robot Manipulation</li>
-                    <li>Embodied AI & Robot Learning</li>
-                  </ul>
-                </div>
-                <div class="highlight-card">
-                  <h3><i class="fas fa-language"></i> Language Skills</h3>
-                  <ul>
-                    <li>English (C1)</li>
-                    <li>French (A2)</li>
-                    <li>German (A2)</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div class="bottom-row">
-              <div class="highlight-card">
-                <h3><i class="fas fa-book"></i> Publications</h3>
-                <ul>
-                  <li>
-                    R. A. Gull, M. D. Bin Mohamed Izham, and J. Qadir,
-                    “Robotics Primer for Independent Learners: Background,
-                    Curriculum, Resources, and Tips.” IEEE EDUCON, 2023.
-                    DOI: 10.1109/EDUCON54358.2023.10125209.
-                    <a
-                      href="https://doi.org/10.1109/EDUCON54358.2023.10125209"
-                      target="_blank"
-                      rel="noopener"
-                      class="btn btn-small"
-                      >PDF</a
-                    >
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="skills" class="section">
-        <div class="container">
-          <h2 class="section-title">Technical Skills</h2>
-          <div id="skills-canvas" class="skills-canvas"></div>
-          <div class="skills-grid">
-            <div class="skill-category">
-              <h3><i class="fas fa-eye"></i> Computer Vision</h3>
-              <ul>
-                <li>OpenCV &amp; Open3D</li>
-                <li>Object Detection &amp; Tracking</li>
-                <li>Segmentation &amp; 6D Pose Estimation</li>
-                <li>Visual Perception</li>
-                <li>Monocular Depth Estimation</li>
-                <li>Point Clouds &amp; COLMAP</li>
-                <li>Camera Calibration</li>
-                <li>Feature Matching &amp; Structure from Motion</li>
-                <li>Photogrammetry &amp; 3D Reconstruction</li>
-                <li>NeRFs &amp; Gaussian Splatting</li>
-                <li>CLIP</li>
-              </ul>
-            </div>
-            <div class="skill-category">
-              <h3>
-                <i class="fas fa-chart-bar"></i> Data Analytics & Utilities
-              </h3>
-              <ul>
-                <li>Seaborn</li>
-                <li>Pandas</li>
-                <li>Numpy</li>
-                <li>Eigen</li>
-                <li>Ceres</li>
-                <li>JSON</li>
-              </ul>
-            </div>
-            <div class="skill-category">
-              <h3>
-                <i class="fas fa-brain"></i> Machine Learning & Deep Learning
-              </h3>
-              <ul>
-                <li>PyTorch</li>
-                <li>LSTM</li>
-                <li>UNet</li>
-                <li>ResNet</li>
-                <li>RetinaNet</li>
-                <li>CNN</li>
-                <li>TensorFlow &amp; ONNX Runtime</li>
-                <li>DINOv3, FoundationPose &amp; DepthAnything</li>
-                <li>MediaPipe</li>
-              </ul>
-            </div>
-            <div class="skill-category">
-              <h3>
-                <i class="fas fa-code"></i> Programming Languages & Scripting
-              </h3>
-              <ul>
-                <li>Python</li>
-                <li>C++ (C++11/14/20)</li>
-                <li>Rust</li>
-                <li>CUDA</li>
-                <li>Java</li>
-                <li>Matlab</li>
-                <li>Bash Scripting</li>
-              </ul>
-            </div>
-            <div class="skill-category">
-              <h3><i class="fas fa-robot"></i> Robotics</h3>
-              <ul>
-                <li>ROS2</li>
-                <li>Active Perception &amp; Motion Planning</li>
-                <li>CuRobo &amp; Inverse Kinematics</li>
-                <li>UR5e &amp; Intel RealSense</li>
-                <li>PyBullet</li>
-                <li>CoppeliaSim</li>
-                <li>Webots</li>
-                <li>Isaac Sim &amp; Isaac Lab</li>
-                <li>Teleoperation</li>
-              </ul>
-            </div>
-            <div class="skill-category">
-              <h3><i class="fas fa-server"></i> Software Development</h3>
-              <ul>
-                <li>Microservices</li>
-                <li>FastAPI</li>
-                <li>REST APIs</li>
-                <li>Protocol Buffers</li>
-                <li>MQTT</li>
-              </ul>
-            </div>
-            <div class="skill-category">
-              <h3><i class="fas fa-cogs"></i> Tools & Frameworks</h3>
-              <ul>
-                <li>Git</li>
-                <li>Docker</li>
-                <li>CI/CD</li>
-                <li>Unit Testing</li>
-                <li>Linux / Ubuntu</li>
-                <li>NVIDIA Jetson &amp; GPU Acceleration</li>
-                <li>STM32 Edge Deployment</li>
-              </ul>
-            </div>
-            <div class="skill-category">
-              <h3><i class="fas fa-database"></i> Databases</h3>
-              <ul>
-                <li>Redis</li>
-                <li>SQLite</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" class="section">
-        <div class="container">
-          <h2 class="section-title">Projects</h2>
-          <div class="projects-canvas projects-gif">
-            <img
-              src="assets/images/custom_data.gif"
-              alt="Perception and mapping visualization"
-              loading="lazy"
-            />
-          </div>
-          <div class="projects-grid">
-            <article class="project-card">
-              <div class="project-image project-visual"><i class="fas fa-satellite" aria-hidden="true"></i><span>Prithvi-EO · DINOv2 · LoRA</span></div>
-              <div class="project-info">
-                <h3>Efficient Fine-Tuning of Geospatial Foundation Models</h3>
-                <ul class="project-results">
-                  <li>
-                    Adapted Prithvi-EO-2.0-300M and DINOv2-Large in PyTorch
-                    using Low-Rank Adaptation (LoRA), then extended the team’s
-                    parameter-efficient fine-tuning (PEFT) experiments to
-                    Quantized LoRA (QLoRA).
-                  </li>
-                  <li>
-                    Evaluated downstream wildfire burn-scar semantic
-                    segmentation on multispectral satellite imagery using IoU
-                    and Dice/F1. Rank-16 LoRA matched full fine-tuning at
-                    <strong>0.88 Dice</strong> while using
-                    <strong>32% less peak GPU memory</strong>.
-                  </li>
-                  <li>
-                    Analyzed how training label availability affected EuroSAT
-                    land-cover classification. Prithvi with rank-16 LoRA reached
-                    <strong>96.6% validation accuracy</strong> using 10% of
-                    training labels, and rank-8 LoRA reached
-                    <strong>99.2%</strong> with all labels.
-                  </li>
-                </ul>
-                <div class="project-links">
-                  <a
-                    href="https://github.com/rafayaamirgull/Efficient-Adaptation-of-Foundation-Models-for-Environmental-Monitoring-Tasks/tree/master"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-link"
-                    >View on GitHub <i class="fab fa-github" aria-hidden="true"></i
-                  ></a>
-                </div>
-              </div>
-            </article>
-            <div class="project-card">
-              <div class="project-image project-visual"><i class="fas fa-robot" aria-hidden="true"></i><span>PyBullet · ROS 2 · UR5e</span></div>
-              <div class="project-info">
-                <h3>FindVP — Find the Viewpoint</h3>
-                <ul class="project-results">
-                  <li>Built an eye-in-hand viewpoint search that moves a camera to match a target RGB image.</li>
-                  <li>In PyBullet and on the Steve UR5e, captured candidate images, scored DINOv3 and SIFT matches, and refined the best viewing region.</li>
-                  <li>Used ROS 2 and CuRobo planning with operator approval for each real-robot move. One documented run captured 13 images, reached 0.968 similarity, and returned the arm to the best view.</li>
-                </ul>
-                <div class="project-links">
-                  <a
-                    href="https://github.com/rafayaamirgull/findvp_simNreal"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-link"
-                    >View on GitHub <i class="fab fa-github" aria-hidden="true"></i
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image project-visual"><i class="fas fa-person-walking" aria-hidden="true"></i><span>MediaPipe · Webots · UR5</span></div>
-              <div class="project-info">
-                <h3>Mimic Me Robot</h3>
-                <ul class="project-results">
-                  <li>Built a vision-based imitation pipeline from RGB human pose estimation through kinematic mapping to closed-loop UR5 control in Webots simulation.</li>
-                  <li>Used OpenCV and MediaPipe for human pose estimation and robot teleoperation.</li>
-                </ul>
-                <div class="project-links">
-                  <a
-                    href="https://github.com/rafayaamirgull/MimicMyArmMotionUniversalRobot"
-                    target="_blank"
-                    rel="noopener"
-                    class="project-link"
-                    >View on GitHub <i class="fab fa-github"></i
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image project-visual"><i class="fas fa-network-wired" aria-hidden="true"></i><span>SOM · SNN · Python</span></div>
-              <div class="project-info">
-                <h3>VP Subject Classification</h3>
-                <ul class="project-results">
-                  <li>Developed a Kohonen Self-Organizing Map to classify and identify human subjects from marker data.</li>
-                  <li>Built a biologically plausible spiking neural network using Spike-Timing-Dependent Plasticity to learn spatiotemporal patterns with Python and NumPy.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image project-visual"><i class="fas fa-cloud" aria-hidden="true"></i><span>PyTorch · ONNX · FastAPI</span></div>
-              <div class="project-info">
-                <h3>Containerized Computer Vision Model Deployment</h3>
-                <ul class="project-results">
-                  <li>Converted a pre-trained PyTorch image classifier to ONNX with embedded preprocessing and built Python wrappers for ONNX Runtime.</li>
-                  <li>Deployed a Dockerized FastAPI service on Cerebrium with serverless auto-scaling.</li>
-                  <li>Achieved a 1.2-second end-to-end response time, including inference and API latency.</li>
-                </ul>
-                <div class="project-links"><a href="https://github.com/rafayaamirgull/cerebrium_ml_model_deployment" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fab fa-github"></i></a></div>
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image project-visual"><i class="fas fa-ruler-combined" aria-hidden="true"></i><span>SMPL · TensorFlow · Qt</span></div>
-              <div class="project-info">
-                <h3>Single-Image Human Body Measurement (HBP)</h3>
-                <ul class="project-results">
-                  <li>Built a perception system to estimate wrist and body measurements from one RGB image and a height input.</li>
-                  <li>Used SMPL-based shape inference, human pose estimation, OpenCV, TensorFlow, Pillow, NumPy, and Qt to infer body dimensions in centimeters at about 1 FPS.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image project-visual"><i class="fas fa-cubes" aria-hidden="true"></i><span>OpenCV · Open3D · COLMAP</span></div>
-              <div class="project-info">
-                <h3>Incremental 3D Scene Reconstruction</h3>
-                <ul class="project-results">
-                  <li>Built an incremental Python structure-from-motion pipeline from unstructured images to reconstruct 3D scenes.</li>
-                  <li>Calibrated mobile phone and Intel RealSense cameras, extracted SIFT features, and matched correspondences with OpenCV BFMatcher.</li>
-                  <li>Improved bundle-adjustment convergence 4x with SciPy least-squares and PyTorch Adam; colorized point clouds and exported cameras, images, and 3D points to COLMAP for validation.</li>
-                </ul>
-                <div class="project-links"><a href="https://github.com/rafayaamirgull/IncSFM" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fab fa-github"></i></a></div>
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image project-visual"><i class="fas fa-boxes-stacked" aria-hidden="true"></i><span>RetinaNet · ResNet50 · 25 FPS</span></div>
-              <div class="project-info">
-                <h3>3D Object Detection RetinaNet for Autonomous Robotics</h3>
-                <ul class="project-results">
-                  <li>Optimized an open-source 3D RetinaNet model with a ResNet50 backbone and Feature Pyramid Network for real-time scene understanding.</li>
-                  <li>Reached 87% pedestrian detection accuracy and 25 FPS on autonomous robot video feeds.</li>
-                  <li>Built annotation preprocessing to streamline 3D bounding-box training inputs.</li>
-                </ul>
-                <div class="project-links"><a href="https://github.com/SomaiaElbaradey/3D-ObjectDetector" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fab fa-github"></i></a></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="education" class="section bg-light">
-        <div class="container">
-          <h2 class="section-title">Education</h2>
-          <div class="education-grid">
-            <div class="education-card">
-              <div class="edu-icon">
-                <i class="fas fa-graduation-cap"></i>
-              </div>
-              <div class="edu-content">
-                <h3>Master of Science in Mobile Robotics</h3>
-                <h4>University of Bonn, Bonn, Deutschland</h4>
-                <p>
-                  October 2025 - Present. Focused on autonomous systems,
-                  computer vision, sensing, and machine learning for intelligent
-                  robotic systems.
-                </p>
-              </div>
-            </div>
-            <div class="education-card">
-              <div class="edu-icon">
-                <i class="fas fa-graduation-cap"></i>
-              </div>
-              <div class="edu-content">
-                <h3>Master’s Studies in Computer Vision (VIBOT)</h3>
-                <h4>Université de Bourgogne Europe, Le Creusot, France</h4>
-                <p>
-                  September 2024 - June 2025. Focused on robot perception and 3D
-                  computer vision.
-                </p>
-              </div>
-            </div>
-            <div class="education-card">
-              <div class="edu-icon">
-                <i class="fas fa-graduation-cap"></i>
-              </div>
-              <div class="edu-content">
-                <h3>Bachelor of Science in Electrical Engineering</h3>
-                <h4>Information Technology University, Lahore, Pakistan</h4>
-                <p>
-                  September 2019 - May 2023. Focused on Computer Engineering.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="section bg-light">
-        <div class="container">
-          <h2 class="section-title">Get In Touch</h2>
-          <div class="contact-container">
-            <div class="contact-info">
-              <p>
-                I'm open to research collaborations and engineering roles in
-                robot perception, learning, and embodied AI.
-              </p>
-              <a
-                href="https://calendly.com/rafay-aamir-gull/30min"
-                class="btn booking-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fas fa-calendar-check" aria-hidden="true"></i>
-                Book a 30-minute meeting
-              </a>
-              <div class="contact-item">
-                <i class="fas fa-envelope"></i>
-                <a href="mailto:rafay.aamir.gull@gmail.com"
-                  >rafay.aamir.gull@gmail.com</a
-                >
-              </div>
-              <div class="contact-item">
-                <i class="fas fa-globe"></i>
-                <a
-                  href="https://rafayaamirgull.github.io"
-                  target="_blank"
-                  rel="noopener"
-                  >rafayaamirgull.github.io</a
-                >
-              </div>
-              <div class="contact-item">
-                <i class="fas fa-map-marker-alt"></i>
-                <span>Bonn, Germany</span>
-              </div>
-              <div class="social-links">
-                <a
-                  href="https://github.com/rafayaamirgull"
-                  target="_blank"
-                  rel="noopener"
-                  title="GitHub"
-                  class="social-icon"
-                >
-                  <i class="fab fa-github"></i>
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/rafay-aamir-2825281b9/"
-                  target="_blank"
-                  rel="noopener"
-                  title="LinkedIn"
-                  class="social-icon"
-                >
-                  <i class="fab fa-linkedin"></i>
-                </a>
-                <a
-                  href="https://twitter.com/rafayaamir10"
-                  target="_blank"
-                  rel="noopener"
-                  title="Twitter/X"
-                  class="social-icon"
-                >
-                  <i class="fab fa-twitter"></i>
-                </a>
-              </div>
-            </div>
-            <form
-              class="contact-form"
-              action="https://formspree.io/f/mzzypwdj"
-              method="POST"
-            >
-              <div class="form-group">
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Your Name"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Your Email"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <textarea
-                  name="message"
-                  placeholder="Your Message"
-                  rows="5"
-                  required
-                ></textarea>
-              </div>
-              <button type="submit" class="btn">Send Message</button>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container">
-        <p>&copy; 2026 Rafay Aamir Gull. All rights reserved.</p>
-      </div>
-    </footer>
   </body>
 </html>

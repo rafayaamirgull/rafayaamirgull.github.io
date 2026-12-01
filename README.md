@@ -22,11 +22,11 @@ This portfolio showcases the academic, research, and professional journey of **R
 
 ## Features
 
-- Responsive design (desktop + mobile)
-- Section-based navigation with smooth scrolling
-- Animated section reveals
-- Full and one-page CV downloads & contact section
-- GitHub-hosted static website (no backend required)
+- Responsive profile sidebar, focused project and experience sections, and a compact info rail on wide screens
+- Accessible mobile navigation, light/dark theme switch, and a subtle animated constellation that respects reduced-motion settings
+- Expandable project archive and preserved experience, skills, education, publication, and contact content
+- Full and one-page CV links, Calendly booking, and a Formspree contact form
+- Static GitHub Pages site with no build step
 
 ---
 
