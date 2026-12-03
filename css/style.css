@@ -193,6 +193,26 @@ body.light-mode .rail-tags span { background: rgba(255, 255, 255, .45); }
 .project-results li::marker { color: var(--accent); }
 .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 17px 0 7px; }
 .project-tags span { color: var(--muted); border: 1px solid var(--border); border-radius: 5px; padding: 4px 7px; font-family: "IBM Plex Mono", monospace; font-size: .65rem; line-height: 1.3; }
+.vla-project-header { padding-bottom: 20px; }
+.vla-project-header p:last-child { margin-bottom: 0; }
+.vla-project-visuals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.88fr);
+  gap: 1px;
+  background: var(--border-strong);
+  border-block: 1px solid var(--border);
+}
+.vla-project-visuals figure { min-width: 0; margin: 0; background: var(--bg-soft); }
+.vla-project-visuals .vla-project-image { display: block; position: relative; }
+.vla-project-image:focus-visible { outline-offset: -4px; }
+.vla-project-visuals img { aspect-ratio: 4 / 3; object-fit: contain; }
+/* Preview the point cloud and support graph. The linked original also includes the distance matrix. */
+.vla-project-graph img { aspect-ratio: 2.51; object-fit: cover; object-position: center top; }
+.vla-project-visuals figcaption { padding: 9px 13px 11px; color: var(--muted); font-size: .75rem; line-height: 1.45; }
+.vla-project-visuals figcaption strong { display: block; margin-bottom: 2px; color: var(--text); font-size: .78rem; }
+.vla-project-details { padding-top: 21px; }
+.vla-project-details .project-results { margin-top: 0; }
+.vla-project-links { display: flex; flex-wrap: wrap; column-gap: 22px; }
 .findvp-media { background: #0e141c; }
 .findvp-collage { display: grid; grid-template-columns: minmax(0, .31fr) minmax(0, .345fr) minmax(0, .345fr); grid-template-rows: 3fr 2fr; aspect-ratio: 1.55; gap: 1px; background: var(--border-strong); }
 .findvp-tile { position: relative; display: block; min-width: 0; min-height: 0; overflow: hidden; background: #111923; }
@@ -351,6 +371,10 @@ a.findvp-tile:hover img { transform: scale(1.035); }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 9px; }
   .section-heading > p { max-width: 520px; }
   .featured-body { padding: 24px; }
+  .vla-project-header { padding-bottom: 19px; }
+  .vla-project-visuals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vla-project-graph { grid-column: 1 / -1; }
+  .vla-project-details { padding-top: 19px; }
   .archive-item summary { grid-template-columns: 1fr 18px; gap: 4px 12px; padding: 17px 5px; }
   .archive-category { grid-column: 1; }
   .archive-item summary strong { grid-column: 1; grid-row: 2; }
