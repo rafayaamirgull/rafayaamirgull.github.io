@@ -154,21 +154,23 @@
                   </div>
                 </article>
 
-                <article class="featured-project">
+                <article class="featured-project" id="geofm" aria-labelledby="geofm-title">
                   <figure class="featured-media">
                     <img src="assets/images/geofm-burn-scar-comparison.jpg" alt="Comparison of wildfire burn-scar segmentation results from geospatial foundation models" loading="lazy" width="1440" height="810" />
                     <figcaption class="media-label">Wildfire burn-scar segmentation</figcaption>
                   </figure>
                   <div class="featured-body">
                     <p class="project-type project-topline"><span>Geospatial AI · Research</span><span>PyTorch · LoRA</span></p>
-                    <h3>Efficient Fine-Tuning of Geospatial Foundation Models</h3>
-                    <p>Adapted Prithvi-EO-2.0-300M and DINOv2-Large in PyTorch using Low-Rank Adaptation (LoRA), then extended the team’s parameter-efficient fine-tuning experiments to Quantized LoRA (QLoRA).</p>
+                    <h3 id="geofm-title">Efficient adaptation of geospatial foundation models</h3>
+                    <p>Our team studied how to map wildfire damage with limited satellite labels and GPU memory. I added rank-16 low-rank adaptation (LoRA) to Prithvi-EO-2.0-300M and built a PyTorch decoder for DINOv2 that predicts burn scars from the RGB bands of six-band satellite imagery.</p>
                     <ul class="project-results">
-                      <li>Evaluated wildfire burn-scar semantic segmentation on multispectral satellite imagery using IoU and Dice/F1. Rank-16 LoRA matched full fine-tuning at <strong>0.88 Dice</strong> with <strong>32% less peak GPU memory</strong>.</li>
-                      <li>Analyzed label availability for EuroSAT land-cover classification. Prithvi with rank-16 LoRA reached <strong>96.6% validation accuracy</strong> with 10% of training labels; rank-8 LoRA reached <strong>99.2%</strong> with all labels.</li>
+                      <li>Cut peak training GPU memory by <strong>34%</strong> on wildfire semantic segmentation using rank-16 LoRA. With the full training set, mean validation Dice was <strong>0.881 versus 0.883</strong> for full fine-tuning across three seeds.</li>
+                      <li>With just <strong>54 labeled training scenes</strong>, our team raised mean validation burn-scar IoU from <strong>68.89% to 70.06%</strong> over three seeds while using <strong>55% fewer forward FLOPs</strong> than rank-8 LoRA. We merged spatial tokens and used knowledge distillation to let confident predictions exit the transformer early.</li>
+                      <li>Measured the effect of label availability on EuroSAT land-cover classification. Prithvi reached <strong>96.6% mean validation accuracy with 10% of training labels</strong> using rank-16 LoRA and 99.2% with all labels using rank-8 LoRA.</li>
                     </ul>
-                    <div class="project-tags" aria-label="Technologies"><span>PyTorch</span><span>Prithvi-EO</span><span>DINOv2</span><span>LoRA</span></div>
+                    <div class="project-tags" aria-label="Technologies"><span>PyTorch</span><span>Prithvi-EO</span><span>DINOv2</span><span>PEFT</span><span>LoRA</span></div>
                     <a class="text-link" href="https://github.com/rafayaamirgull/Efficient-Adaptation-of-Foundation-Models-for-Environmental-Monitoring-Tasks/tree/master" target="_blank" rel="noopener noreferrer">View GeoFM on GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                    <p><a class="text-link" href="https://github.com/rafayaamirgull/Efficient-Adaptation-of-Foundation-Models-for-Environmental-Monitoring-Tasks/blob/830b3b1ef6b7cd9675c269cfdb59c08d94fb9d3d/results/sata_topolora/FULL_EXPERIMENT_REPORT.md" target="_blank" rel="noopener noreferrer">Read the benchmark results</a></p>
                   </div>
                 </article>
 
